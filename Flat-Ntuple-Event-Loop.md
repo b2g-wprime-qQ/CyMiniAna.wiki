@@ -1,9 +1,5 @@
-The following sections describes the steps needed to run an event-loop.  
-There are two modes: EDM ntuples and flat ntuples.  
-_Future support for running directly on MiniAOD may be added._
-
-
-## Flat Ntuples
+The following sections describes the steps needed to run an event-loop
+analysis using flat ntuples as input.  
 
 A single configuration file, e.g., `config/cmaConfig.txt`, sets the options
 provided by the user to direct the program.  These options are listed here:
@@ -15,32 +11,36 @@ NEvents       | number of events to process (a number < 0 defaults to 'ALL' even
 useJets       | use small-r jets in analysis (default `true`)
 useLeptons    | use leptons in analysis (default `true`)
 useLargeRJets | use large-R jets in analysis (default `false`)
-useRCJets     | use re-clustered jets (fixed radius) in analysis (default `false`)
 useNeutrinos  | use neutrinos in analysis (default `true`)
 useTruth      | use & save truth information related to truth objects, e.g., jets (default `false`)
-jet_btag_wkpt    | working point for jet b-tagging (from ATLAS, might be applicable in CMS)
-buildNeutrinos   | reconstruct the neutrino solutions
-makeNewFile      | generate a new root file(s) based on some selection from existing root file(s) (`true` or `false`)
+useDNN        | use DNN in analysis
+useWprime     | use Wprime and VLQ variables
+neutrinoReco  | reconstruct the neutrino solutions
+wprimeReco    | reconstruct the Wprime and VLQ
+DNNtraining   | Prepare inputs for DNN to do training
+DNNinference  | Calculate the DNN value (default `false`; if `false`, grab value from TTree)
+jet_btag_wkpt | working point for jet b-tagging (from ATLAS, might be applicable in CMS)
+makeTTree     | generate a new root file(s) based on some selection from existing root file(s) (`true` or `false`)
 makeHistograms   | generate histograms of some variables (with or without a selection) from existing root files (`true` or `false`)
 makeEfficiencies | generate efficiency curves (with or without a selection) from existing root files (`true` or `false`)
 calcWeightSystematics | Calculate the systematics associated with scale factors (e.g., b-tagging) (`true` or `false`)
-weightSystematicsFile       | File containing the names of systematics stored as weights in `nominal` tree (from ATLAS)
-weightVectorSystematicsFile | File containing the names of systematics stored as vectors of weights in `nominal` tree (from ATLAS)
-input_selection  | level of selection applied to input files (Raw files may have different branches than files already processed by CyMiniAna) (`true` or `false`)
-selection        | name for the level of selection to apply (used in `Root/eventSelection.cxx`)
-output_path      | path for where to store the output
-cutsfile         | text file that lists cuts' names and values (this is *not* used to apply cuts right now, just get the cut names for the cutflow histogram)
-treenames        | the names of TTrees to process (e.g., "nominal", others for systematic uncertainties)
-inputfile        | text file that lists all of the root files to process
-sumWeightsFiles  | text file that lists all of the files needed to calculate sum of weights (monte carlo files only)
-verboseLevel     | level to set the amount of `std::cout` statements to the console (options: DEBUG,INFO,WARNING,ERROR)
+weightSystematicsFile       | File containing the names of systematics stored as weights in `nominal` tree
+weightVectorSystematicsFile | File containing the names of systematics stored as vectors of weights in `nominal` tree
+input_selection | level of selection applied to input files (Raw files may have different branches than files already processed by CyMiniAna) (`true` or `false`)
+selection   | name for the level of selection to apply (used in `Root/eventSelection.cxx`)
+output_path | path for where to store the output
+cutsfile    | text file that lists cuts' names and values (this is *not* used to apply cuts right now, just get the cut names for the cutflow histogram)
+treenames   | the names of TTrees to process (e.g., "nominal", others for systematic uncertainties)
+inputfile   | text file that lists all of the root files to process
+sumWeightsFiles | text file that lists all of the files needed to calculate sum of weights (monte carlo files only)
+verboseLevel    | level to set the amount of `std::cout` statements to the console (options: DEBUG,INFO,WARNING,ERROR)
 customFileEnding | Add a string to the end of filename for output files (uniquely identify outputs)
-dnn_file         | The `*.json` file that contains DNN information for `lwtnn` tool (default `config/keras_ttbar_DNN.json` -- from ATLAS, not updated yet)
-getDNN           | Calculate the DNN value (default `false`; if `false`, grab value from TTree)
+dnn_file         | The `*.json` file that contains DNN information for `lwtnn` tool (default `config/keras_DNN_dummy.json` -- not updated with real info)
 
 
 If these options aren't specified in the configuration file, 
-default values will be chosen from `interface/configuration.h`.
+default values will be chosen from `interface/configuration.h`.  
+_Please check the configuration class header for other options.  It is updated more frequently than this._
 
 
 ### Event Loop
