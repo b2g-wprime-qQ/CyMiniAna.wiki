@@ -11,7 +11,7 @@ cmsRun python/cma_cfg.py <options>
 
 ### Python configurations
 
-See python files that end in `*_cff.py` or `*_cfg.py`.
+See python files that end in `*_cfi.py` or `*_cfg.py`.
 
 ### C++ configurations
 
