@@ -8,7 +8,9 @@ is responsible for storing all of the information in the Root file (in a simple 
 
 The Event class is [initialized](https://github.com/b2g-wprime-qQ/CyMiniAna/blob/master/bin/run.cxx#L222) 
 for each unique TTree that will be processed.
-Information from the Root files is loaded by the Event class, when it is initialized, using the `TTreeReader` method.  This requires the user 
+Information from the Root files is loaded by the Event class, when it is initialized, using the 
+[TTreeReader](https://root.cern.ch/doc/v608/classTTreeReader.html) method. 
+This requires the user 
 [hard-code](https://github.com/b2g-wprime-qQ/CyMiniAna/blob/master/src/Event.cxx#L51-L219) 
 the branches that will be accessed (assigning them to member variables, ensuring the data types are correct, etc.).
 In the constructor, external tools are also 
