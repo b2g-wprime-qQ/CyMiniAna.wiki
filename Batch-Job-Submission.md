@@ -46,7 +46,7 @@ test       | If True, this will only process one batch job
 submit     | Actually submit the jobs, if False, only the scripts are made but no jobs submitted
 verbose    | Print lots of output to the screen
 config     | Standard config file for CyMiniAna (e.g., config/cmaConfig.txt)
-```
+
 
 The output will be stored on EOS -- no other options are configured at the moment.
 
