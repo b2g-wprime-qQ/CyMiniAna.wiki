@@ -61,5 +61,7 @@ The output will be stored on EOS -- no other options are configured at the momen
 From CyMiniAna, run:
 ```python python/submitBatchJobs.py config/batchConfig.txt```
 
+The condor log files will be stored under the `batch/` directory so that you can study the output for failed jobs or other unexpected outcomes.
+
 # Question or Comments
 Contact the author
